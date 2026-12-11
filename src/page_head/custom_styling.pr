@@ -7,7 +7,8 @@
     /* =========================== */
 
     {* Typography *}
-    {[ if (configuration.customFontFamily !== "") ]}
+    {* Skip the former default (Inter) so existing projects pick up the Aura font stack *}
+    {[ if (configuration.customFontFamily !== "" && configuration.customFontFamily !== "Inter, Arial, sans-serif") ]}
     --fontFamily: {{ configuration.customFontFamily }};
     {[/]}
     {* Accent colors *}

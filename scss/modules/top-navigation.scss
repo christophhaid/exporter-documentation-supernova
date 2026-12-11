@@ -9,7 +9,9 @@
   --topNavBorderColor: var(--topNavBackground);
   /* main header text and icons */
   --topNavInk: var(--colorInkInverted);
-  --topNavItemHeight: 36px;
+  --topNavItemHeight: 32px;
+  --topNavItemInk: var(--topNavInk);
+  --topNavHorizontalPadding: 32px;
   /* main header item text on hover  */
   --topNavItemHoverInk: var(--topNavInk);
   /* main header item text when active */
@@ -23,7 +25,7 @@
   --topNavFontWeight: var(--fontWeightSemibold);
 
   --logoHeight: 28px;
-  --logoWrapperWidth: var(--sideNavWidth);
+  --logoWrapperWidth: auto;
 
   /* main header item background when active */
   --buttonSearchBackground: rgba(255, 255, 255, 0.1);
@@ -46,6 +48,7 @@
   --topNavBorderColor: var(--topNavBackground);
   --topNavBorderWidth: 1px;
   --topNavInk: var(--colorInkPrimary);
+  --topNavItemInk: var(--colorInkSecondary);
   --topNavItemHoverInk: var(--colorInkPrimary);
   --topNavItemActiveInk: var(--colorInkPrimary);
   --topNavItemActiveBackground: var(--colorBackgroundSecondary);
@@ -175,7 +178,7 @@ a.site-logo {
   display: flex;
   justify-content: left;
   align-items: center;
-  padding: 0px 28px;
+  padding: 0px 40px 0px var(--topNavHorizontalPadding);
   max-width: 300px;
   flex-shrink: 0;
   gap: 4px;
@@ -569,8 +572,13 @@ a.site-logo {
 }
 
 .primary-menu ul.navbar-nav > li > a:not(.btn) {
-  color: var(--topNavInk);
-  opacity: 0.9;
+  color: var(--topNavItemInk);
+  font-size: var(--fontSizeSmall);
+  line-height: 1.2;
+}
+
+.primary-menu ul.navbar-nav > li > a.active:not(.btn) {
+  font-weight: var(--fontWeightSemibold);
 }
 
 .primary-menu ul.navbar-nav > li > a {
@@ -880,7 +888,7 @@ a.site-logo {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-right: 16px;
+  padding-right: var(--topNavHorizontalPadding);
 }
 
 #version-container button,

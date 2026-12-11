@@ -2,12 +2,22 @@
 
 All notable changes to this exporter are mentioned here in this file.
 
+## [5.14.0] - 2026-12-11
+
+### Aura start page
+
+- New **Hero**, **Section intro** and **Promo cards** blocks (Layout Blocks) for building a start page: full-bleed hero with title, buttons, stats and component collage; centred or left-aligned section headings; two highlighted cards with icon, badge, text and button.
+- On pages that contain a Hero block, the page header, table of contents and 756px content cap are removed, content sits in a centred 1200px column and the footer follows it.
+- Shortcut links with the *Image on top* variant now render as borderless tiles: rounded image, larger title, description and an "Explore" link. A trailing "(Coming soon)" in a title becomes a badge.
+- The top navigation always uses the light style: 14px items with a grey active state and a bottom border. The old *Dark* option is ignored.
+- The font stack Inter (the former default) is replaced by Roboto, also in projects that still have the old default saved.
+
 ## [5.13.0] - 2026-12-11
 
 ### Aura look and feel
 
 - New default theme based on the Aura design: Roboto typography, sky-blue primary (`#00a1e3`), zinc greys and a dark navy page header.
-- Light top navigation with subtle active/hover states, and pill-shaped primary buttons.
+- Pill-shaped primary buttons and 4px default radius.
 
 ## [5.12.2] - 2026-12-08
 

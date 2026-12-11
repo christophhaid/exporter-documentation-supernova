@@ -1,0 +1,10 @@
+{* Aura section intro: heading + lead text, left aligned or centred *}
+{[ const block = context /]}
+{[ let props = block.properties /]}
+{[ let centered = (props.alignment === "Center") /]}
+{[ let large = (props.size === "Large") /]}
+
+<div class="aura-intro{{ centered ? " aura-intro--center" : "" }}{{ large ? " aura-intro--large" : "" }}" id="{{ getSearchIDString(block.id) }}">
+    {[ if props.title ]}<h2 class="aura-intro__title">{{ escapeHtml(props.title) }}</h2>{[/]}
+    {[ if props.description ]}<p class="aura-intro__description">{{ escapeHtmlWithNewlines(props.description) }}</p>{[/]}
+</div>

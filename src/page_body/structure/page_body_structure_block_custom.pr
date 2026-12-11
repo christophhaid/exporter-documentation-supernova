@@ -14,4 +14,10 @@
     {[ inject "page_block_custom_lottie_preview" context block /]}
 {[ case "io.supernova.documentation-main.release-notes" ]}
     {[ inject "page_block_custom_release_notes" context block /]}
+{[ case "io.supernova.documentation-main.hero" ]}
+    {[ inject "page_block_custom_hero" context block /]}
+{[ case "io.supernova.documentation-main.section-intro" ]}
+    {[ inject "page_block_custom_section_intro" context block /]}
+{[ case "io.supernova.documentation-main.promo-cards" ]}
+    {[ inject "page_block_custom_promo_cards" context block /]}
 {[/]}

@@ -898,3 +898,18 @@ $(document).ready(function() {
     e.stopPropagation();
   });
 });
+
+// Aura start page: turn a trailing "(Coming soon)" in a shortcut title into a badge
+$(document).ready(function() {
+  $('.content-block--shortcuts .shortcut-item p.title').each(function() {
+    var match = $(this)
+      .text()
+      .match(/^(.*?)\s*\((coming soon)\)\s*$/i);
+    if (match) {
+      $(this)
+        .empty()
+        .append(document.createTextNode(match[1]))
+        .append($('<span class="aura-soon"></span>').text(match[2].charAt(0).toUpperCase() + match[2].slice(1)));
+    }
+  });
+});

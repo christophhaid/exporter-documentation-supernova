@@ -6,7 +6,7 @@
   "organization": "Skadii",
   "source_dir": "src",
   "assets_dir": "assets",
-  "version": "5.13.0",
+  "version": "5.14.0",
   "usesBrands": false,
   "config": {
     "sources": "sources.json",
@@ -80,7 +80,7 @@
         "description": "Font used in published documentation. If you use a custom font family (e.g. from Google Fonts), you might need to embed it below.",
         "label": "Font family",
         "category": "Look & feel",
-        "default": "Inter, Arial, sans-serif"
+        "default": "Roboto, Arial, sans-serif"
       },
       {
         "key": "advancedCustomizationCustomFonts",
@@ -143,7 +143,7 @@
         "description": "The overall color style used for the top navigation throughout your published documentation.",
         "category": "Top navigation",
         "values": ["Light", "Dark"],
-        "default": "Dark"
+        "default": "Light"
       },
       {
         "key": "topNavigationBackground",
@@ -752,6 +752,250 @@
             "type": "boolean",
             "default": true,
             "label": "Date of update"
+          }
+        ]
+      },
+      {
+        "key": "io.supernova.documentation-main.hero",
+        "category": "Layout Blocks",
+        "title": "Hero",
+        "description": "Full-width intro with title, buttons, stats and component collage",
+        "icon": "icons/custom-block-markdown.png",
+        "mode": "block",
+        "properties": [
+          {
+            "key": "title",
+            "type": "string",
+            "default": "Aura",
+            "label": "Title"
+          },
+          {
+            "key": "subtitle",
+            "type": "string",
+            "default": "Design System",
+            "label": "Subtitle"
+          },
+          {
+            "key": "description",
+            "type": "string",
+            "default": "",
+            "label": "Description",
+            "isMultiline": true
+          },
+          {
+            "key": "primaryLabel",
+            "type": "string",
+            "default": "Get started",
+            "label": "Primary button label"
+          },
+          {
+            "key": "primaryUrl",
+            "type": "string",
+            "default": "",
+            "label": "Primary button URL"
+          },
+          {
+            "key": "secondaryLabel",
+            "type": "string",
+            "default": "What is Aura?",
+            "label": "Secondary button label"
+          },
+          {
+            "key": "secondaryUrl",
+            "type": "string",
+            "default": "",
+            "label": "Secondary button URL"
+          },
+          {
+            "key": "stat1Value",
+            "type": "string",
+            "default": "60+",
+            "label": "Stat 1 value"
+          },
+          {
+            "key": "stat1Label",
+            "type": "string",
+            "default": "Components",
+            "label": "Stat 1 label"
+          },
+          {
+            "key": "stat2Value",
+            "type": "string",
+            "default": "380+",
+            "label": "Stat 2 value"
+          },
+          {
+            "key": "stat2Label",
+            "type": "string",
+            "default": "Icons",
+            "label": "Stat 2 label"
+          },
+          {
+            "key": "stat3Value",
+            "type": "string",
+            "default": "3",
+            "label": "Stat 3 value"
+          },
+          {
+            "key": "stat3Label",
+            "type": "string",
+            "default": "Platforms",
+            "label": "Stat 3 label"
+          },
+          {
+            "key": "backgroundGlyph",
+            "type": "string",
+            "default": "A",
+            "label": "Background letter"
+          },
+          {
+            "key": "poweredByLabel",
+            "type": "string",
+            "default": "Powered by",
+            "label": "Powered by label"
+          },
+          {
+            "key": "showVisual",
+            "type": "boolean",
+            "default": true,
+            "label": "Show component collage"
+          }
+        ]
+      },
+      {
+        "key": "io.supernova.documentation-main.section-intro",
+        "category": "Layout Blocks",
+        "title": "Section intro",
+        "description": "Section heading with lead text, left aligned or centred",
+        "icon": "icons/custom-block-markdown.png",
+        "mode": "block",
+        "properties": [
+          {
+            "key": "title",
+            "type": "string",
+            "default": "",
+            "label": "Title"
+          },
+          {
+            "key": "description",
+            "type": "string",
+            "default": "",
+            "label": "Description",
+            "isMultiline": true
+          },
+          {
+            "key": "alignment",
+            "type": "enum",
+            "values": [
+              "Left",
+              "Center"
+            ],
+            "default": "Left",
+            "label": "Alignment"
+          },
+          {
+            "key": "size",
+            "type": "enum",
+            "values": [
+              "Default",
+              "Large"
+            ],
+            "default": "Default",
+            "label": "Size"
+          }
+        ]
+      },
+      {
+        "key": "io.supernova.documentation-main.promo-cards",
+        "category": "Layout Blocks",
+        "title": "Promo cards",
+        "description": "Up to two highlighted cards with icon, badge, text and button",
+        "icon": "icons/custom-block-markdown.png",
+        "mode": "block",
+        "properties": [
+          {
+            "key": "card1Icon",
+            "type": "enum",
+            "values": [
+              "None",
+              "New",
+              "Mail"
+            ],
+            "default": "None",
+            "label": "Card 1 icon"
+          },
+          {
+            "key": "card1Badge",
+            "type": "string",
+            "default": "",
+            "label": "Card 1 badge"
+          },
+          {
+            "key": "card1Title",
+            "type": "string",
+            "default": "",
+            "label": "Card 1 title"
+          },
+          {
+            "key": "card1Text",
+            "type": "string",
+            "default": "",
+            "label": "Card 1 text",
+            "isMultiline": true
+          },
+          {
+            "key": "card1ButtonLabel",
+            "type": "string",
+            "default": "",
+            "label": "Card 1 button label"
+          },
+          {
+            "key": "card1ButtonUrl",
+            "type": "string",
+            "default": "",
+            "label": "Card 1 button URL"
+          },
+          {
+            "key": "card2Icon",
+            "type": "enum",
+            "values": [
+              "None",
+              "New",
+              "Mail"
+            ],
+            "default": "None",
+            "label": "Card 2 icon"
+          },
+          {
+            "key": "card2Badge",
+            "type": "string",
+            "default": "",
+            "label": "Card 2 badge"
+          },
+          {
+            "key": "card2Title",
+            "type": "string",
+            "default": "",
+            "label": "Card 2 title"
+          },
+          {
+            "key": "card2Text",
+            "type": "string",
+            "default": "",
+            "label": "Card 2 text",
+            "isMultiline": true
+          },
+          {
+            "key": "card2ButtonLabel",
+            "type": "string",
+            "default": "",
+            "label": "Card 2 button label"
+          },
+          {
+            "key": "card2ButtonUrl",
+            "type": "string",
+            "default": "",
+            "label": "Card 2 button URL"
           }
         ]
       }

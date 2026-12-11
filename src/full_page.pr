@@ -44,7 +44,7 @@
       {[ inject "page_body_structure_header" context page /]}
     {[ else ]}
       {* We need this for mobile view, hidden on desktop *}
-      <header id="header" class="mobile-header sticky-top {{ ((globalConfiguration.topNavigationStyle === "Dark") ? "style-dark" : "style-light")}}">    
+      <header id="header" class="mobile-header sticky-top style-light">    
           <!-- Navbar -->
           <nav class="primary-menu navbar navbar-expand-lg">
                   <button id="sidebarCollapse" class="toggle-navbar" type="button" aria-label="Open navigation" lang="en">
