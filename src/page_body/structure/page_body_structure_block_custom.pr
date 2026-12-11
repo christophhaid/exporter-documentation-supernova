@@ -20,4 +20,7 @@
     {[ inject "page_block_custom_section_intro" context block /]}
 {[ case "io.supernova.documentation-main.promo-cards" ]}
     {[ inject "page_block_custom_promo_cards" context block /]}
+{[ case "io.supernova.documentation-main.page-tags" ]}
+    {* Rendered in the page header (see page_body_structure_title), nothing to output in the body *}
+    <span class="aura-page-tags-anchor" hidden></span>
 {[/]}

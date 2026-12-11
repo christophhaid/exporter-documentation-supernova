@@ -2,6 +2,14 @@
 
 All notable changes to this exporter are mentioned here in this file.
 
+## [5.15.0] - 2026-12-11
+
+### Aura detail pages
+
+- Page header is now light and left aligned: **breadcrumb** (built from the page's parent groups; for tabbed pages the tab group counts as the page), 44px bold title, 18px description and **tags**.
+- New **Page tags** block (Layout Blocks): up to five tags with a colour (Neutral, Success, Informative, Warning, Danger). Add it once to a page and the tags appear in the header; the block itself renders nothing in the body.
+- Restyled default blocks to match the Aura design: Callouts as neutral cards, tables with rounded frame and grey header row, Do/Don't guidelines as cards with a coloured bar (primary for Do, dark grey for Don't), link shortcuts with icon tile and arrow, Previous/Next cards, underline tabs, "On this page" and a 784px content column with 64px padding.
+
 ## [5.14.0] - 2026-12-11
 
 ### Aura start page

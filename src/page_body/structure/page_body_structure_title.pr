@@ -12,6 +12,48 @@
 {* Title *}
 {[ let title = (group.groupBehavior === "Tabs" ? htmlSafeString(group.title) : htmlSafeString(page.title)) /]}
 
+{* Breadcrumb: ancestors of the current page. For tabbed pages the tab group is the current page. *}
+{[ let rootGroup = ds.rootDocumentationGroup() /]}
+{[ let currentItem = (groupIsTabContainer ? group : page) /]}
+{[ let crumbA = "" /]}
+{[ let crumbB = "" /]}
+{[ let crumbC = "" /]}
+{[ let crumbD = "" /]}
+{[ let anc1 = currentItem.parent /]}
+{[ if (anc1 && anc1.id !== rootGroup.id) ]}
+    {[ let target1 = firstPageFromTop(anc1) /]}
+    {[ crumbA = ("<li class='aura-breadcrumb__item'>" + (target1 ? ("<a href='" + pageUrl(target1, ds.documentationDomain()) + "'>" + htmlSafeString(anc1.title) + "</a>") : ("<span>" + htmlSafeString(anc1.title) + "</span>")) + "</li>") /]}
+    {[ let anc2 = anc1.parent /]}
+    {[ if (anc2 && anc2.id !== rootGroup.id) ]}
+        {[ let target2 = firstPageFromTop(anc2) /]}
+        {[ crumbB = ("<li class='aura-breadcrumb__item'>" + (target2 ? ("<a href='" + pageUrl(target2, ds.documentationDomain()) + "'>" + htmlSafeString(anc2.title) + "</a>") : ("<span>" + htmlSafeString(anc2.title) + "</span>")) + "</li>") /]}
+        {[ let anc3 = anc2.parent /]}
+        {[ if (anc3 && anc3.id !== rootGroup.id) ]}
+            {[ let target3 = firstPageFromTop(anc3) /]}
+            {[ crumbC = ("<li class='aura-breadcrumb__item'>" + (target3 ? ("<a href='" + pageUrl(target3, ds.documentationDomain()) + "'>" + htmlSafeString(anc3.title) + "</a>") : ("<span>" + htmlSafeString(anc3.title) + "</span>")) + "</li>") /]}
+            {[ let anc4 = anc3.parent /]}
+            {[ if (anc4 && anc4.id !== rootGroup.id) ]}
+                {[ let target4 = firstPageFromTop(anc4) /]}
+                {[ crumbD = ("<li class='aura-breadcrumb__item'>" + (target4 ? ("<a href='" + pageUrl(target4, ds.documentationDomain()) + "'>" + htmlSafeString(anc4.title) + "</a>") : ("<span>" + htmlSafeString(anc4.title) + "</span>")) + "</li>") /]}
+            {[/]}
+        {[/]}
+    {[/]}
+{[/]}
+{[ let breadcrumbTrail = (crumbD + crumbC + crumbB + crumbA) /]}
+
+{* Tags: taken from the "Page tags" custom block on the page *}
+{[ let tagsHtml = "" /]}
+{[ for tagBlock in page.blocks ]}
+    {[ if (tagBlock.type.equals("Custom") && tagBlock.key === "io.supernova.documentation-main.page-tags") ]}
+        {[ let tp = tagBlock.properties /]}
+        {[ if tp.tag1Label ]}{[ tagsHtml = (tagsHtml + "<li class='aura-tag aura-tag--" + (tp.tag1Tone ? tp.tag1Tone : "Neutral") + "'>" + htmlSafeString(tp.tag1Label) + "</li>") /]}{[/]}
+        {[ if tp.tag2Label ]}{[ tagsHtml = (tagsHtml + "<li class='aura-tag aura-tag--" + (tp.tag2Tone ? tp.tag2Tone : "Neutral") + "'>" + htmlSafeString(tp.tag2Label) + "</li>") /]}{[/]}
+        {[ if tp.tag3Label ]}{[ tagsHtml = (tagsHtml + "<li class='aura-tag aura-tag--" + (tp.tag3Tone ? tp.tag3Tone : "Neutral") + "'>" + htmlSafeString(tp.tag3Label) + "</li>") /]}{[/]}
+        {[ if tp.tag4Label ]}{[ tagsHtml = (tagsHtml + "<li class='aura-tag aura-tag--" + (tp.tag4Tone ? tp.tag4Tone : "Neutral") + "'>" + htmlSafeString(tp.tag4Label) + "</li>") /]}{[/]}
+        {[ if tp.tag5Label ]}{[ tagsHtml = (tagsHtml + "<li class='aura-tag aura-tag--" + (tp.tag5Tone ? tp.tag5Tone : "Neutral") + "'>" + htmlSafeString(tp.tag5Label) + "</li>") /]}{[/]}
+    {[/]}
+{[/]}
+
 {* Configure appropriate classes based on the configuration *}
 {[ let centeredClass = (headerConfiguration.alignment === "Center" ? " centered" : "") /]}
 {[ let flexedClass = (headerConfiguration.minHeight ? " flexed" : "") /]}
@@ -70,11 +112,19 @@
                 {[/]}
             {[/]}
             {[ let style = (color.count() > 0 ? "color: " + color : "") /]}
+            {* Breadcrumb *}
+            {[ if (breadcrumbTrail.count() > 0) ]}
+                <nav class="aura-breadcrumb" aria-label="Breadcrumb"><ol>{{ breadcrumbTrail }}<li class="aura-breadcrumb__item aura-breadcrumb__item--current" aria-current="page"><span>{{ title }}</span></li></ol></nav>
+            {[/]}
             {* Show title - always *}
             <h1 class="page-title" style="{{ style }}">{{ withHTMLNewlines(title) }}</h1>
             {* Show description if provided *}
             {[ if headerConfiguration.description ]}
                 <p class="subtitle" style="{{ style }}">{{ withHTMLNewlines(htmlSafeString(headerConfiguration.description)) }}</p>
+            {[/]}
+            {* Tags *}
+            {[ if (tagsHtml.count() > 0) ]}
+                <ul class="aura-tags">{{ tagsHtml }}</ul>
             {[/]}
         {[/]}
     </div>

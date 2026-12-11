@@ -6,7 +6,7 @@
   "organization": "Skadii",
   "source_dir": "src",
   "assets_dir": "assets",
-  "version": "5.14.0",
+  "version": "5.15.0",
   "usesBrands": false,
   "config": {
     "sources": "sources.json",
@@ -902,6 +902,81 @@
             ],
             "default": "Default",
             "label": "Size"
+          }
+        ]
+      },
+      {
+        "key": "io.supernova.documentation-main.page-tags",
+        "category": "Layout Blocks",
+        "title": "Page tags",
+        "description": "Status tags shown in the page header, next to the breadcrumb and title. Add once per page.",
+        "icon": "icons/custom-block-markdown.png",
+        "mode": "block",
+        "properties": [
+          {
+            "key": "tag1Label",
+            "type": "string",
+            "default": "",
+            "label": "Tag 1"
+          },
+          {
+            "key": "tag1Tone",
+            "type": "enum",
+            "values": ["Neutral", "Success", "Informative", "Warning", "Danger"],
+            "default": "Neutral",
+            "label": "Tag 1 colour"
+          },
+          {
+            "key": "tag2Label",
+            "type": "string",
+            "default": "",
+            "label": "Tag 2"
+          },
+          {
+            "key": "tag2Tone",
+            "type": "enum",
+            "values": ["Neutral", "Success", "Informative", "Warning", "Danger"],
+            "default": "Neutral",
+            "label": "Tag 2 colour"
+          },
+          {
+            "key": "tag3Label",
+            "type": "string",
+            "default": "",
+            "label": "Tag 3"
+          },
+          {
+            "key": "tag3Tone",
+            "type": "enum",
+            "values": ["Neutral", "Success", "Informative", "Warning", "Danger"],
+            "default": "Neutral",
+            "label": "Tag 3 colour"
+          },
+          {
+            "key": "tag4Label",
+            "type": "string",
+            "default": "",
+            "label": "Tag 4"
+          },
+          {
+            "key": "tag4Tone",
+            "type": "enum",
+            "values": ["Neutral", "Success", "Informative", "Warning", "Danger"],
+            "default": "Neutral",
+            "label": "Tag 4 colour"
+          },
+          {
+            "key": "tag5Label",
+            "type": "string",
+            "default": "",
+            "label": "Tag 5"
+          },
+          {
+            "key": "tag5Tone",
+            "type": "enum",
+            "values": ["Neutral", "Success", "Informative", "Warning", "Danger"],
+            "default": "Neutral",
+            "label": "Tag 5 colour"
           }
         ]
       },

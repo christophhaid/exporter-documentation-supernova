@@ -1,0 +1,560 @@
+/* =================================== */
+/*  Aura detail pages
+/*  Light page header with breadcrumb + tags, tabs, restyled components.
+/*  Start page (contains .aura-hero) is excluded and styled in aura-home.scss.
+/* =================================== */
+
+:root,
+body {
+  /* Page header: light, left aligned, no cover */
+  --pageHeaderBackground: var(--colorBackgroundPrimary);
+  --pageHeaderInk: var(--colorNeutral900);
+  --pageDescriptionInk: var(--colorNeutral800);
+  --pageHeaderBorderColor: transparent;
+  --pageHeaderPaddingTop: 40px;
+  --pageHeaderPaddingBottom: 28px;
+  --pageTitleFontSize: 44px;
+  --pageTitleFontWeight: 700;
+  --pageDescriptionFontSize: 18px;
+  --pageDescriptionLineHeight: 1.5;
+
+  /* Content frame: 784px content, 48px gap, 200px "On this page" */
+  --contentMaxWidth: 784px;
+  --contentContainerPadding: 64px;
+  --tocContainerWidth: 248px;
+
+  /* Sidebar */
+  --sideNavWidth: 280px;
+  --sideNavItemHeight: 32px;
+  --sideNavItemFontSize: 14px;
+  --sideNavItemFontWeight: 500;
+  --sideNavItemActiveInk: var(--colorAccentAlt);
+
+  /* Card surface shared by callouts, guidelines, shortcuts, page navigation */
+  --auraCardBackground: var(--colorBackgroundPrimary);
+  --auraCardBorder: 1px solid var(--colorNeutral400);
+  --auraCardRadius: 16px;
+  --auraCardShadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --auraDoBar: var(--colorPrimary500);
+  --auraDoInk: var(--colorPrimary700);
+  --auraDontBar: var(--colorNeutral800);
+  --auraDontInk: var(--colorNeutral900);
+}
+
+/* ---------- Header: breadcrumb, title, tags ---------- */
+
+.aura-breadcrumb {
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .aura-breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--colorNeutral800);
+
+    + .aura-breadcrumb__item::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      background: currentColor;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none !important;
+
+      &:hover {
+        color: var(--colorAccentAlt);
+        text-decoration: underline !important;
+      }
+    }
+  }
+
+  .aura-breadcrumb__item--current {
+    color: var(--colorNeutral900);
+  }
+}
+
+.aura-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 0 0;
+  list-style: none;
+}
+
+.aura-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 12px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  background: var(--colorNeutral200);
+  color: #18181b;
+
+  &.aura-tag--Success {
+    background: #d1fae0;
+    color: #124525;
+  }
+
+  &.aura-tag--Informative {
+    background: #dbeafe;
+    color: #1e3a8a;
+  }
+
+  &.aura-tag--Warning {
+    background: #fef3c7;
+    color: #78350f;
+  }
+
+  &.aura-tag--Danger {
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+}
+
+.aura-page-tags-anchor {
+  display: none;
+}
+
+/* ---------- Page frame (detail pages only) ---------- */
+
+body:not(:has(.aura-hero)) {
+  .docs-content > .content-container {
+    justify-content: flex-start;
+  }
+
+  .container-title > .slider,
+  .container-tabs > .tabbed-navigation {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .container-title > .slider {
+    gap: 12px;
+
+    h1.page-title {
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+  }
+
+  /* Tabs: underline style, full-width rule */
+  .container-tabs {
+    border-bottom: 1px solid var(--colorNeutral300);
+
+    > .tabbed-navigation.scrollable-tabs-container {
+      box-shadow: none;
+    }
+
+    .nav-tabs-inline {
+      gap: 4px;
+
+      .nav-link {
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--colorNeutral800);
+        text-decoration: none;
+        border-radius: 0;
+        padding: 14px 16px;
+
+        &:hover {
+          color: var(--colorNeutral900);
+        }
+
+        &.active {
+          color: var(--colorAccentAlt);
+          font-weight: 500;
+          box-shadow: inset 0 -2px 0 0 var(--colorAccent);
+        }
+      }
+    }
+  }
+
+  #section-content-page {
+    width: calc(100% - var(--tocContainerWidth));
+  }
+
+  /* Body copy rhythm and blue list bullets */
+  #section-content-page {
+    color: var(--colorNeutral800);
+
+    ul li::marker {
+      color: var(--colorPrimary500);
+    }
+  }
+
+  /* "On this page" */
+  #content-nav {
+    margin-left: 48px;
+    padding-left: 16px;
+    box-shadow: none;
+
+    .content-nav-header {
+      text-transform: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--colorNeutral900);
+      letter-spacing: 0;
+    }
+
+    a {
+      font-size: 12px;
+      color: var(--colorNeutral800);
+    }
+
+    li.active > a {
+      color: var(--colorAccentAlt);
+      font-weight: 500;
+    }
+  }
+}
+
+@media (max-width: 1169px) {
+  body:not(:has(.aura-hero)) #section-content-page {
+    width: 100%;
+  }
+}
+
+@media (max-width: $breakpoint-tablet) {
+  :root {
+    --contentContainerPadding: 24px;
+  }
+}
+
+/* ---------- Components (detail pages only) ---------- */
+
+body:not(:has(.aura-hero)) {
+  /* Callout becomes a neutral card, e.g. "When to use" */
+  .content-block--callout {
+    padding: 24px;
+    border: var(--auraCardBorder);
+    border-radius: var(--auraCardRadius);
+    background: var(--auraCardBackground);
+    box-shadow: var(--auraCardShadow);
+    color: var(--colorNeutral800);
+    font-size: 14px;
+    line-height: 1.6;
+
+    a {
+      color: var(--colorAccentAlt);
+    }
+
+    .icon,
+    &.callout-info .icon,
+    &.callout-success .icon,
+    &.callout-warning .icon,
+    &.callout-danger .icon {
+      color: var(--colorAccentAlt);
+    }
+
+    &.callout-info,
+    &.callout-success,
+    &.callout-warning,
+    &.callout-danger {
+      background: var(--auraCardBackground);
+      color: var(--colorNeutral800);
+    }
+
+    &.callout-warning .icon {
+      color: #b45309;
+    }
+
+    &.callout-danger .icon {
+      color: var(--colorNeutral900);
+    }
+  }
+
+  /* Tables: rounded frame, grey header, row dividers only */
+  .data-table-wrapper {
+    border: var(--auraCardBorder);
+    border-radius: 12px;
+    background: var(--auraCardBackground);
+    overflow: hidden;
+  }
+
+  table.data-table {
+    width: 100%;
+    max-width: none;
+    border: 0;
+
+    th,
+    td {
+      border: 0;
+      border-top: 1px solid var(--colorNeutral400);
+      padding: 16px 24px;
+      vertical-align: middle;
+      color: var(--colorNeutral800);
+    }
+
+    tr:first-child th,
+    tr:first-child td,
+    thead tr th {
+      border-top: 0;
+    }
+
+    &.header-row tr:first-child th,
+    &.header-row thead tr:first-child,
+    &.header-row thead tr:first-child th {
+      background: var(--colorNeutral200);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--colorNeutral800);
+      border-bottom: 1px solid var(--colorNeutral400);
+      padding: 12px 24px;
+
+      p {
+        font-weight: 500;
+      }
+    }
+
+    &.header-column th:first-child,
+    &.header-column td:first-child {
+      background: transparent;
+      font-weight: 500;
+      border-right: 0;
+      color: var(--colorNeutral900);
+
+      p {
+        font-weight: 500;
+      }
+    }
+  }
+
+  /* Guidelines: Do / Don't cards (default Supernova block, restyled) */
+  .content-block--guidelines {
+    --guidelinesGridGap: 24px;
+    --guidelinesBorderRadius: var(--auraCardRadius);
+    --guidelinesDescriptionInk: var(--colorNeutral800);
+    --guidelinesDescriptionFontSize: 14px;
+    --guidelinesImageBackgroundColor: transparent;
+
+    .guideline-item {
+      background: var(--auraCardBackground);
+      border: var(--auraCardBorder);
+      border-radius: var(--auraCardRadius);
+      box-shadow: var(--auraCardShadow);
+      overflow: hidden;
+      gap: 0;
+
+      .image {
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: var(--colorNeutral200);
+
+        img {
+          border: 0;
+          border-radius: 0;
+          background: transparent;
+        }
+      }
+
+      .content {
+        padding: 16px 20px 20px;
+        gap: 8px;
+        border-top: 4px solid var(--auraDoBar);
+        background: transparent;
+        color: var(--colorNeutral800);
+      }
+
+      .type-badge {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--auraDoInk);
+        margin: 0;
+
+        .icon svg {
+          width: 20px;
+          height: 20px;
+        }
+      }
+
+      p,
+      p.description {
+        color: var(--colorNeutral800);
+      }
+
+      &.guideline-item__type-do {
+        .content {
+          border-top-color: var(--auraDoBar);
+        }
+
+        .type-badge {
+          color: var(--auraDoInk);
+        }
+      }
+
+      &.guideline-item__type-dont,
+      &.guideline-item__type-caution {
+        .content {
+          border-top-color: var(--auraDontBar);
+          background: transparent;
+        }
+
+        .type-badge {
+          color: var(--auraDontInk);
+        }
+      }
+
+      &.guideline-item__type-caution .content {
+        border-top-color: #f59e0b;
+      }
+    }
+
+    /* Variants that render the badge/borders differently map to the same card */
+    &.variant-prominent .guideline-item,
+    &.variant-contained .guideline-item {
+      .content {
+        border-top-width: 4px;
+      }
+
+      &.guideline-item__type-do .content,
+      &.guideline-item__type-do .content a {
+        background: transparent;
+        color: var(--colorNeutral800);
+      }
+
+      &.guideline-item__type-dont .content,
+      &.guideline-item__type-dont .content a,
+      &.guideline-item__type-caution .content,
+      &.guideline-item__type-caution .content a {
+        background: transparent;
+        color: var(--colorNeutral800);
+      }
+    }
+
+    &.variant-contained .guideline-item {
+      .image {
+        border-top: 0;
+        border-bottom: 4px solid var(--auraDoBar);
+        min-height: 0;
+        padding: 24px;
+        background: var(--colorNeutral200);
+
+        .type-badge {
+          position: static;
+        }
+      }
+
+      &.guideline-item__type-dont .image {
+        border-bottom-color: var(--auraDontBar);
+      }
+
+      &.guideline-item__type-caution .image {
+        border-bottom-color: #f59e0b;
+      }
+    }
+
+    &.variant-simple .guideline-item,
+    &.variant-side-border .guideline-item {
+      padding: 20px;
+    }
+  }
+
+  /* Link shortcuts, e.g. "Resources": icon tile + title + arrow */
+  .content-block--shortcuts:not([class*="variant-image-top"]) {
+    --shortcutGridGap: 24px;
+    --shortcutBorderRadius: var(--auraCardRadius);
+    --shortcutBoxShadow: var(--auraCardShadow);
+    --shortcutBoxShadowHover: var(--auraCardShadow);
+    --shortcutBackground: var(--auraCardBackground);
+    --shortcutBackgroundHover: var(--auraCardBackground);
+    --shortcutTitleFontSize: 14px;
+    --shortcutTitleFontWeight: 700;
+    --shortcutDescriptionFontSize: 14px;
+
+    .shortcut-item {
+      position: relative;
+      border: var(--auraCardBorder);
+      align-items: center;
+      padding: 20px 56px 20px 20px;
+
+      &:hover {
+        border-color: var(--colorPrimary500);
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        width: 20px;
+        height: 20px;
+        transform: translateY(-50%);
+        background: var(--colorAccentAlt);
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      }
+
+      div.preview {
+        background: var(--colorAccentSurface);
+        border-radius: 12px;
+        color: var(--colorAccentAlt);
+      }
+
+      p.title {
+        color: var(--colorNeutral900);
+      }
+
+      p:not(.title) {
+        color: var(--colorNeutral800);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  /* Previous / Next */
+  .page-bottom-navigation {
+    gap: 24px;
+    margin-top: 56px;
+
+    .segment {
+      padding: 16px 20px;
+      border: var(--auraCardBorder);
+      border-radius: var(--auraCardRadius);
+      box-shadow: none;
+      background: var(--auraCardBackground);
+
+      &:hover {
+        border-color: var(--colorPrimary500);
+        box-shadow: none;
+      }
+
+      .segment-text > .section {
+        font-size: 12px;
+        font-weight: 400;
+        opacity: 1;
+        color: var(--colorNeutral800);
+      }
+
+      .segment-text > .pagename {
+        font-size: 16px;
+        font-weight: 500;
+        color: var(--colorAccentAlt);
+      }
+
+      .arrow {
+        color: var(--colorAccentAlt);
+        opacity: 1;
+      }
+    }
+  }
+}
