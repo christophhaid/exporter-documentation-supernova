@@ -2,6 +2,13 @@
 
 All notable changes to this exporter are mentioned here in this file.
 
+## [5.13.0] - 2026-12-11
+
+### Aura look and feel
+
+- New default theme based on the Aura design: Roboto typography, sky-blue primary (`#00a1e3`), zinc greys and a dark navy page header.
+- Light top navigation with subtle active/hover states, and pill-shaped primary buttons.
+
 ## [5.12.2] - 2026-12-08
 
 ### Figma timing values

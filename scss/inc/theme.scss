@@ -5,15 +5,15 @@
   /* =================================== */
   --colorWhite: #fff;
   --colorBlack: #000;
-  --colorNeutral100: #f9f9fa;
-  --colorNeutral200: #f2f4f5;
-  --colorNeutral300: #e6e9eb;
-  --colorNeutral400: #dce0e4;
+  --colorNeutral100: #fafafa;
+  --colorNeutral200: #f4f4f5;
+  --colorNeutral300: #e4e4e7;
+  --colorNeutral400: #d4d4d8;
   --colorNeutral500: #9298a0;
   --colorNeutral600: #6a707a;
   --colorNeutral700: #666e7a;
-  --colorNeutral800: #515964;
-  --colorNeutral900: #141618;
+  --colorNeutral800: #52525c;
+  --colorNeutral900: #3f3f46;
   --colorRed100: #fff5f5;
   --colorRed300: #e46969;
   --colorRed400: #ef4444;
@@ -30,18 +30,31 @@
   --colorOrange400: #f97316;
   --colorOrange500: #e36b00;
   --colorOrange900: #ba4e00;
+  /* Aura primary (Skadii sky blue) */
+  --colorPrimary100: #c3e7ff;
+  --colorPrimary200: #97d7ff;
+  --colorPrimary300: #65c6ff;
+  --colorPrimary400: #36b4f5;
+  --colorPrimary500: #00a1e3;
+  --colorPrimary600: #0083ba;
+  --colorPrimary700: #005e86;
+  --colorPrimary800: #003953;
+  --colorPrimary900: #001b2a;
+  --colorPrimary950: #000c1a;
   --colorPositive: #118850;
   --colorWarning: #CB4E13;
   --colorCritical: #d23031;
 
   /*  Core tokens 
   /* =================================== */
-  --fontFamily: Inter, Arial, sans-serif;
+  --fontFamily: Roboto, Arial, sans-serif;
   --fontFamilyCode: 'Fira Code', 'Fira Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
   --headingFontFamily: var(--fontFamily);
   --borderRadiusSmall: 4px;
-  --borderRadiusDefault: 6px;
+  --borderRadiusDefault: 4px;
   --borderRadiusLarge: 8px;
+  --borderRadiusXLarge: 16px;
+  --borderRadiusPill: 99999px;
   --navItemBorderRadius: var(--borderRadiusDefault);
   --transitionDefault: 200ms all ease-in-out;
   --boxShadowLevel0: 0px 0px 0px 1px var(--colorBorderSubtle);
@@ -66,11 +79,11 @@
   /* inverted text, e.g. for us on dark bg */
   --colorInkInverted: var(--colorWhite);
   /* Main bg for components */
-  --colorBackgroundPrimary: var(--colorWhite);
+  --colorBackgroundPrimary: var(--colorNeutral100);
   /* Secondary background (code, etc) ... */
-  --colorBackgroundSecondary: var(--colorNeutral100);
+  --colorBackgroundSecondary: var(--colorNeutral200);
   /* For hovers, etc., works on both Primary and Secondary ... */
-  --colorBackgroundAlt: var(--colorNeutral200);
+  --colorBackgroundAlt: var(--colorNeutral300);
   /* inputs, s... */
   --colorBorderProminent: var(--colorNeutral400);
   /* soft borders ... */
@@ -78,11 +91,11 @@
   /* for page structure */
   --colorBorderStructure: var(--colorBorderSubtle);
   /* links, active states, ... */
-  --colorAccent: #104fc6;
+  --colorAccent: var(--colorPrimary500);
   /* hovers for primary */
-  --colorAccentAlt: #0043ce;
+  --colorAccentAlt: var(--colorPrimary600);
   /* Background for active items, e.g. in left nav or tabs */
-  --colorAccentSurface: #ecf4ff;
+  --colorAccentSurface: #ebf7ff;
   /* Ink color on accent */
   --colorAccentInk: var(--colorWhite);
   /* Inline code mark color */
@@ -99,6 +112,7 @@
   --ctaButtonBackground: var(--colorAccent);
   --ctaButtonBackgroundHover: var(--colorAccentAlt);
   --ctaButtonInk: var(--colorWhite);
+  --buttonBorderRadius: var(--borderRadiusPill);
   
 
   /* Block: Banner */

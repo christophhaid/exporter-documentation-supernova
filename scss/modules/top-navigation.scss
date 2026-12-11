@@ -46,10 +46,13 @@
   --topNavBorderColor: var(--topNavBackground);
   --topNavBorderWidth: 1px;
   --topNavInk: var(--colorInkPrimary);
-  --topNavItemHoverInk: var(--colorAccent);
-  --topNavItemActiveInk: var(--colorWhite);
-  --topNavItemActiveBackground: var(--colorAccent);
-  --topNavItemHoverBackground: var(--colorAccentSurface);
+  --topNavItemHoverInk: var(--colorInkPrimary);
+  --topNavItemActiveInk: var(--colorInkPrimary);
+  --topNavItemActiveBackground: var(--colorBackgroundSecondary);
+  --topNavItemHoverBackground: var(--colorBackgroundSecondary);
+  --topNavBorderColor: var(--colorBorderProminent);
+  --topNavElevation: none;
+  --topNavFontWeight: var(--fontWeightRegular);
 
   --buttonSlackBackground: #5A1D5E;
   --buttonSlackBackgroundHover: #4d1352;

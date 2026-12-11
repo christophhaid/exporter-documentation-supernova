@@ -17,6 +17,7 @@
 .btn-primary {
     background-color: var(--ctaButtonBackground);
     border-color: var(--ctaButtonBackground);
+    border-radius: var(--buttonBorderRadius);
 
     &:hover {
         background-color: var(--ctaButtonBackgroundHover);
@@ -52,7 +53,7 @@
     margin-left: 12px;
     white-space: nowrap;
     transition: var(--transitionDefault);
-    border-radius: var(--borderRadiusDefault);
+    border-radius: var(--buttonBorderRadius);
     text-decoration: none;
 
     * {

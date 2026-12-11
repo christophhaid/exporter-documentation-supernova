@@ -1,12 +1,12 @@
 {
-  "id": "io.supernova.documentation-main",
-  "name": "Default Documentation",
-  "description": "Default customizable exporter for design system documentation",
-  "author": "Supernova",
-  "organization": "Supernova",
+  "id": "com.skadii.documentation-main",
+  "name": "Aura Documentation",
+  "description": "Default theme for Aura documentation",
+  "author": "Christoph Haid",
+  "organization": "Skadii",
   "source_dir": "src",
   "assets_dir": "assets",
-  "version": "5.12.3",
+  "version": "5.13.0",
   "usesBrands": false,
   "config": {
     "sources": "sources.json",
